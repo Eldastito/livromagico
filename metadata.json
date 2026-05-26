@@ -1,0 +1,6 @@
+{
+  "name": "Léo e o Portal dos Bichos do Brasil",
+  "description": "Um livro infantil mágico e interativo sobre animais do Brasil com realidade aumentada web.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

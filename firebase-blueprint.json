@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "commercial_product": {
+      "title": "Commercial Product",
+      "description": "A product available for purchase.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "price_cents": { "type": "integer" }
+      },
+      "required": ["name", "slug", "price_cents"]
+    },
+    "user_entitlement": {
+      "title": "User Entitlement",
+      "description": "An entitlement granted to a user.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "product_id": { "type": "string" },
+        "granted_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "product_id", "granted_at"]
+    }
+  },
+  "firestore": {
+    "/commercial_products/{productId}": {
+      "schema": "commercial_product",
+      "description": "Products available for purchase."
+    },
+    "/user_entitlements/{userId}/entitlements/{entitlementId}": {
+      "schema": "user_entitlement",
+      "description": "Entitlements per user."
+    }
+  }
+}
