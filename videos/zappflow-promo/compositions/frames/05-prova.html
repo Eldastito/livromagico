@@ -1,0 +1,208 @@
+<template data-composition-id="05-prova">
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    /* full-bleed navy ground — its own clip, NOT on #root */
+    #root .prova-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 50% 42%, #0D1A2B 0%, #081320 62%);
+    }
+
+    /* the payoff pair — centered via flex on #root (no CSS transform, GSAP owns y/scale) */
+    #root .prova-pair {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      will-change: transform;
+    }
+    #root .prova-line {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 138px;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: #F5F8FC;
+      white-space: nowrap;
+      will-change: transform, filter, opacity;
+    }
+    /* the negation word gets its own punchy entrance */
+    #root .prova-painel {
+      display: inline-block;
+      color: #F5F8FC;
+      will-change: transform, opacity;
+    }
+
+    /* the golden-principle line — teal gradient swept THROUGH the letterforms */
+    #root .prova-grad {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 560px;
+      z-index: 2;
+      text-align: center;
+      will-change: transform, opacity;
+    }
+    #root .prova-grad-fill {
+      display: inline-block;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      background-image: linear-gradient(
+        90deg,
+        #13D8C7 0%,
+        #2563F3 50%,
+        #13D8C7 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="05-prova"
+    data-start="0"
+    data-duration="5.5"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div
+      class="prova-bg clip"
+      id="prova-bg"
+      data-start="0"
+      data-duration="5.5"
+      data-track-index="0"
+    ></div>
+
+    <div
+      class="prova-pair clip"
+      id="prova-pair"
+      data-start="0"
+      data-duration="5.5"
+      data-track-index="1"
+    >
+      <div class="prova-line" id="prova-a">Uma conversa.</div>
+      <div class="prova-line" id="prova-b">Não um <span class="prova-painel" id="prova-painel">painel.</span></div>
+    </div>
+
+    <div
+      class="prova-grad clip"
+      id="prova-grad"
+      data-start="3.5"
+      data-duration="2"
+      data-track-index="2"
+    >
+      <span class="prova-grad-fill" id="prova-grad-fill">A IA interpreta. Nunca inventa.</span>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ONE tempo grid drives the percussive beats (kinetic-beat-slam)
+      var PULSE = 0.4;
+      var A_IN = 0.10;                 // "Uma conversa." — first slam, hero visible by t=0.5s
+      var B_IN = PULSE * 2.6;          // ~1.04s — "Não um painel." side-snaps below
+      var PAINEL = B_IN + 0.14;        // the negation word's distinct pop
+      var SHRINK = 2.35;               // pair recedes to the top; opens the center
+      var GRAD_IN = 3.6;               // golden line fades up into the opened center
+      var SWEEP_START = 3.78;
+      var SWEEP_DUR = 1.05;
+
+      // Beat 1 — scale + blur slam, hard attack (power4.out)
+      tl.fromTo(
+        "#prova-a",
+        { scale: 1.55, filter: "blur(18px)", opacity: 0 },
+        { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.4, ease: "power4.out" },
+        A_IN
+      );
+
+      // Beat 2 — side-snap in from the left, hardest snap (expo.out)
+      tl.fromTo(
+        "#prova-b",
+        { x: -480, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" },
+        B_IN
+      );
+
+      // "painel" — distinct punchy scale pop (power4.out) ...
+      tl.fromTo(
+        "#prova-painel",
+        { scale: 1.5, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.42, ease: "power4.out" },
+        PAINEL
+      );
+      // ... plus a micro-shake that settles clean (elastic settle, distinct axis)
+      tl.fromTo(
+        "#prova-painel",
+        { x: 16 },
+        { x: 0, duration: 0.62, ease: "elastic.out(1.15, 0.42)" },
+        PAINEL + 0.08
+      );
+
+      // Scene 2 — the pair shrinks and lifts to the top, opening the center
+      tl.fromTo(
+        "#prova-pair",
+        { scale: 1, y: 0 },
+        { scale: 0.6, y: -252, duration: 0.78, ease: "power3.inOut" },
+        SHRINK
+      );
+
+      // Scene 3 — golden-principle line settles up into the opened center
+      tl.fromTo(
+        "#prova-grad",
+        { opacity: 0, y: 34 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "circ.out" },
+        GRAD_IN
+      );
+
+      // gradient-text-sweep (Form A) — teal→blue→teal slides THROUGH the glyphs.
+      // 100% -> 0% reads left→right; ease "none" so it reads as light; seamless ends.
+      tl.fromTo(
+        "#prova-grad-fill",
+        { backgroundPosition: "100% 50%" },
+        { backgroundPosition: "0% 50%", duration: SWEEP_DUR, ease: "none" },
+        SWEEP_START
+      );
+
+      window.__timelines["05-prova"] = tl;
+    })();
+  </script>
+</template>
