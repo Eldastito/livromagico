@@ -1,0 +1,307 @@
+<template data-composition-id="06-cta">
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/Inter-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url("assets/fonts/Inter-500.woff2") format("woff2");
+    }
+
+    #root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      container-type: size;
+      overflow: hidden;
+    }
+
+    /* Full-bleed navy ground (its own clip, not on #root) */
+    .cta06-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 46%, #0D1A2B 0%, #081320 62%);
+    }
+
+    /* Centered stage helpers */
+    .cta06-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Concentric closing rings */
+    .cta06-rings {
+      position: relative;
+      width: 1200px;
+      height: 1200px;
+    }
+    .cta06-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-top: -50%;
+      margin-left: -50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(19, 216, 199, 0.16);
+    }
+    .cta06-ring.r2 {
+      width: 66%;
+      height: 66%;
+      margin-top: -33%;
+      margin-left: -33%;
+      border-color: rgba(19, 216, 199, 0.22);
+    }
+    .cta06-ring.r3 {
+      width: 40%;
+      height: 40%;
+      margin-top: -20%;
+      margin-left: -20%;
+      border-color: rgba(37, 99, 243, 0.22);
+    }
+
+    /* Radial glow-bloom behind the mark */
+    .cta06-glow {
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(19, 216, 199, 0.55) 0%,
+        rgba(37, 99, 243, 0.30) 38%,
+        rgba(8, 19, 32, 0) 70%
+      );
+      will-change: transform, opacity;
+    }
+
+    /* Lockup stack */
+    .cta06-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    .cta06-mark {
+      width: 148px;
+      height: 148px;
+      will-change: transform, opacity;
+    }
+    .cta06-wordmark {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 78px;
+      letter-spacing: -0.025em;
+      color: #F5F8FC;
+      line-height: 1;
+      will-change: transform, opacity;
+    }
+    .cta06-tagline {
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 34px;
+      letter-spacing: 0.005em;
+      line-height: 1.2;
+      margin-top: 4px;
+      /* one-pass teal->blue sheen through a cool-gray base */
+      background-image: linear-gradient(
+        100deg,
+        #AEC0D0 0%,
+        #AEC0D0 38%,
+        #13D8C7 47%,
+        #2563F3 53%,
+        #AEC0D0 62%,
+        #AEC0D0 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform, opacity, background-position;
+    }
+    .cta06-cta {
+      margin-top: 18px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.01em;
+      color: #081320;
+      background: #13D8C7;
+      padding: 20px 46px;
+      border-radius: 100px;
+      box-shadow: 0 0 44px rgba(19, 216, 199, 0.35);
+      will-change: transform, opacity;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="06-cta"
+    data-start="0"
+    data-duration="4"
+    data-width="1920"
+    data-height="1080"
+  >
+    <!-- Full-bleed navy ground -->
+    <div class="cta06-bg clip" id="cta06-bg" data-start="0" data-duration="4" data-track-index="0"></div>
+
+    <!-- Concentric closing rings -->
+    <div class="cta06-center clip" id="cta06-rings-layer" data-start="0" data-duration="4" data-track-index="1">
+      <div class="cta06-rings" id="cta06-rings">
+        <div class="cta06-ring r1"></div>
+        <div class="cta06-ring r2"></div>
+        <div class="cta06-ring r3"></div>
+      </div>
+    </div>
+
+    <!-- Radial glow-bloom behind the mark -->
+    <div class="cta06-center clip" id="cta06-glow-layer" data-start="0" data-duration="4" data-track-index="2">
+      <div class="cta06-glow" id="cta06-glow"></div>
+    </div>
+
+    <!-- Lockup: Z mark + wordmark -->
+    <div class="cta06-center clip" id="cta06-lockup-layer" data-start="0" data-duration="4" data-track-index="3">
+      <div class="cta06-lockup">
+        <svg class="cta06-mark" id="cta06-mark" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cta06-zgrad" x1="14" y1="20" x2="86" y2="80"
+                            gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#13D8C7" />
+              <stop offset="55%" stop-color="#2563F3" />
+              <stop offset="100%" stop-color="#FFB133" />
+            </linearGradient>
+          </defs>
+          <polyline points="20,28 80,28 20,72 80,72"
+                    stroke="url(#cta06-zgrad)" stroke-width="11"
+                    stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="20,28 80,28 20,72 80,72"
+                    stroke="#13D8C7" stroke-width="2.5" stroke-opacity="0.55"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    transform="translate(0,-5)" />
+        </svg>
+        <div class="cta06-wordmark" id="cta06-wordmark">ZappFlow OS</div>
+      </div>
+    </div>
+
+    <!-- Tagline -->
+    <div class="cta06-center clip" id="cta06-tagline-layer" data-start="1.5" data-duration="2.5" data-track-index="4"
+         style="transform: translateY(182px)">
+      <div class="cta06-tagline" id="cta06-tagline">Converse com o seu negócio.</div>
+    </div>
+
+    <!-- CTA pill -->
+    <div class="cta06-center clip" id="cta06-cta-layer" data-start="2.6" data-duration="1.4" data-track-index="5"
+         style="transform: translateY(288px)">
+      <div class="cta06-cta" id="cta06-cta">zappflow.ai</div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ── Scene 1 (0.0–1.6s): rings fade, glow blooms, mark + wordmark slide-up crossfade ──
+      tl.fromTo(
+        "#cta06-rings",
+        { opacity: 0, scale: 0.92 },
+        { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" },
+        0.1
+      );
+
+      // ambient-glow-bloom: bloom in, landing on the mark's settle (~1.2s)
+      tl.fromTo(
+        "#cta06-glow",
+        { opacity: 0, scale: 0.82 },
+        { opacity: 0.3, scale: 1, duration: 1.0, ease: "power2.out" },
+        0.2
+      );
+      // bounded idle breathe during the hold (finite phase tween, no yoyo/repeat)
+      var glow = null;
+      var phase = { p: 0 };
+      tl.to(
+        phase,
+        {
+          p: Math.PI * 2 * 1.0,
+          duration: 2.8,
+          ease: "none",
+          onUpdate: function () {
+            glow = glow || document.getElementById("cta06-glow");
+            if (!glow) return;
+            var s = Math.sin(phase.p);
+            glow.style.opacity = String(0.3 + s * 0.04);
+            glow.style.transform = "scale(" + (1 + s * 0.02) + ")";
+          },
+        },
+        1.2
+      );
+
+      // slide-up crossfade of the lockup (mark then wordmark, one-beat stagger)
+      tl.fromTo(
+        "#cta06-mark",
+        { opacity: 0, y: 44 },
+        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+        0.2
+      );
+      tl.fromTo(
+        "#cta06-wordmark",
+        { opacity: 0, y: 44 },
+        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+        0.35
+      );
+
+      // ── Scene 2 (1.6–2.8s): tagline settles, one teal→blue sheen passes through it ──
+      tl.fromTo(
+        "#cta06-tagline",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
+        1.6
+      );
+      // gradient-text-sweep: single pass, 100% → 0% reads left→right, ease "none"
+      tl.fromTo(
+        "#cta06-tagline",
+        { backgroundPosition: "100% 50%" },
+        { backgroundPosition: "0% 50%", duration: 1.1, ease: "none" },
+        1.75
+      );
+
+      // ── Scene 3 (2.8–4.0s): CTA pill spring-pops; still hold to the end ──
+      tl.fromTo(
+        "#cta06-cta",
+        { opacity: 0, scale: 0.82 },
+        { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(2)" },
+        2.8
+      );
+
+      window.__timelines["06-cta"] = tl;
+    })();
+  </script>
+</template>

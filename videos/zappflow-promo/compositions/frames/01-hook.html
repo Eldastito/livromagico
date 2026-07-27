@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head is ignored by the runtime; everything live lives inside <template> -->
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Space Grotesk";
+          font-style: normal;
+          font-weight: 400;
+          font-display: block;
+          src: url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");
+        }
+        @font-face {
+          font-family: "Space Grotesk";
+          font-style: normal;
+          font-weight: 700;
+          font-display: block;
+          src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");
+        }
+        @font-face {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 400;
+          font-display: block;
+          src: url("assets/fonts/Inter-400.woff2") format("woff2");
+        }
+        @font-face {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 500;
+          font-display: block;
+          src: url("assets/fonts/Inter-500.woff2") format("woff2");
+        }
+
+        /* Root styled by #root (never a class) — scoped correctly at render */
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: transparent;
+          font-family: "Inter", sans-serif;
+          color: #f5f8fc;
+        }
+
+        /* ---- full-bleed navy ground (its own clip, lowest track) ---- */
+        #hook-bg {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            120% 90% at 50% 40%,
+            #0d1a2b 0%,
+            #081320 58%,
+            #050d17 100%
+          );
+        }
+
+        /* ---- subtle teal dot-grid behind the beats ---- */
+        #hook-dots {
+          position: absolute;
+          left: 50%;
+          top: 300px;
+          width: 1120px;
+          height: 520px;
+          margin-left: -560px;
+          background-image: radial-gradient(
+            circle,
+            rgba(19, 216, 199, 0.55) 2.4px,
+            transparent 3px
+          );
+          background-size: 72px 72px;
+          background-position: center;
+          -webkit-mask-image: radial-gradient(
+            60% 60% at 50% 50%,
+            #000 0%,
+            transparent 78%
+          );
+          mask-image: radial-gradient(60% 60% at 50% 50%, #000 0%, transparent 78%);
+          opacity: 0;
+        }
+
+        /* ---- the beats stack (Scene 1) ---- */
+        #hook-beats {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+        }
+        #hook-beats .beat {
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 176px;
+          line-height: 1.0;
+          letter-spacing: -0.03em;
+          color: #f5f8fc;
+          opacity: 0;
+        }
+        #hook-beats .beat .dot {
+          color: #13d8c7;
+        }
+
+        /* ---- gray recap line at top (Scene 2) ---- */
+        #hook-recap {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 108px;
+          text-align: center;
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 400;
+          font-size: 30px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #5a6b7e;
+          opacity: 0;
+        }
+        #hook-recap .sep {
+          color: rgba(19, 216, 199, 0.55);
+          margin: 0 18px;
+        }
+
+        /* ---- the question (Scene 3) ---- */
+        #hook-question {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding-bottom: 30px;
+        }
+        #hook-question .q-stack {
+          display: grid;
+          max-width: 1220px;
+        }
+        #hook-question .q-line {
+          grid-area: 1 / 1;
+          margin: 0;
+          text-align: center;
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 104px;
+          line-height: 1.14;
+          letter-spacing: -0.025em;
+        }
+        #hook-question .q-base {
+          color: #f5f8fc;
+        }
+        #hook-question .q-base .qw {
+          display: inline-block;
+          opacity: 0;
+        }
+        #hook-question .q-sweep {
+          background-image: linear-gradient(
+            90deg,
+            rgba(19, 216, 199, 0) 0%,
+            #13d8c7 34%,
+            #2563f3 66%,
+            rgba(37, 99, 243, 0) 100%
+          );
+          background-size: 300% 100%;
+          background-position: 100% 50%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        /* ---- teal->blue flow accent hairline under the question ---- */
+        #hook-hairline {
+          position: absolute;
+          left: 50%;
+          top: 704px;
+          width: 540px;
+          height: 3px;
+          margin-left: -270px;
+          border-radius: 2px;
+          transform-origin: 50% 50%;
+          background: linear-gradient(
+            90deg,
+            rgba(19, 216, 199, 0) 0%,
+            #13d8c7 30%,
+            #2563f3 72%,
+            #ffb133 100%
+          );
+        }
+      </style>
+
+      <div
+        id="root"
+        data-composition-id="01-hook"
+        data-width="1920"
+        data-height="1080"
+        data-duration="5.5"
+      >
+        <!-- track 0: full-bleed navy ground -->
+        <div
+          id="hook-bg"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="0"
+        ></div>
+
+        <!-- track 1: teal dot-grid atmosphere -->
+        <div
+          id="hook-dots"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="1"
+        ></div>
+
+        <!-- track 2: kinetic beats -->
+        <div
+          id="hook-beats"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="2"
+        >
+          <div class="beat" id="hook-p1">Painéis<span class="dot">.</span></div>
+          <div class="beat" id="hook-p2">Menus<span class="dot">.</span></div>
+          <div class="beat" id="hook-p3">Relatórios<span class="dot">.</span></div>
+        </div>
+
+        <!-- track 3: gray recap line -->
+        <div
+          id="hook-recap"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="3"
+        >
+          Painéis<span class="sep">·</span>Menus<span class="sep">·</span>Relatórios
+        </div>
+
+        <!-- track 4: the question (base + gradient-sweep twin) -->
+        <div
+          id="hook-question"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="4"
+        >
+          <div class="q-stack">
+            <h1 class="q-line q-base">
+              <span class="qw">E</span> <span class="qw">onde</span>
+              <span class="qw">você</span> <span class="qw">está</span>
+              <span class="qw">perdendo</span> <span class="qw">dinheiro?</span>
+            </h1>
+            <h1 class="q-line q-sweep" data-layout-allow-occlusion>
+              E onde você está perdendo dinheiro?
+            </h1>
+          </div>
+        </div>
+
+        <!-- track 5: flow accent hairline -->
+        <div
+          id="hook-hairline"
+          class="clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="5"
+        ></div>
+      </div>
+
+      <script src="assets/vendor/gsap.min.js"></script>
+      <script>
+        (function () {
+          function build() {
+            var tl = gsap.timeline({ paused: true });
+
+            // ---- one tempo grid drives the three beats (kinetic-beat-slam) ----
+            var PULSE = 0.35;
+            var BEATS = [PULSE * 0.5, PULSE * 2.2, PULSE * 3.9]; // ~0.17, 0.77, 1.37
+
+            // dot-grid: rise in Scene 1, recede before the question
+            tl.fromTo(
+              "#hook-dots",
+              { opacity: 0 },
+              { opacity: 0.3, duration: 0.6, ease: "power2.out" },
+              0.1,
+            );
+            tl.to(
+              "#hook-dots",
+              { opacity: 0.08, duration: 0.7, ease: "power2.inOut" },
+              2.2,
+            );
+
+            // Beat 1 — scale-slam (blur + overscale collapse)
+            tl.fromTo(
+              "#hook-p1",
+              { scale: 1.55, filter: "blur(18px)", opacity: 0 },
+              {
+                scale: 1,
+                filter: "blur(0px)",
+                opacity: 1,
+                duration: 0.5,
+                ease: "power4.out",
+              },
+              BEATS[0],
+            );
+            // Beat 2 — side-snap from the left
+            tl.fromTo(
+              "#hook-p2",
+              { x: -420, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.46, ease: "expo.out" },
+              BEATS[1],
+            );
+            // Beat 3 — rise + slight rotate
+            tl.fromTo(
+              "#hook-p3",
+              { y: 104, rotation: 6, opacity: 0 },
+              {
+                y: 0,
+                rotation: 0,
+                opacity: 1,
+                duration: 0.55,
+                ease: "circ.out",
+              },
+              BEATS[2],
+            );
+
+            // Scene 2 — the three words shrink/fade up, center opens
+            tl.to(
+              "#hook-beats",
+              {
+                scale: 0.62,
+                y: -168,
+                opacity: 0,
+                duration: 0.42,
+                ease: "power2.in",
+              },
+              2.28,
+            );
+
+            // Scene 2 — gray recap line settles at the top
+            tl.fromTo(
+              "#hook-recap",
+              { opacity: 0, y: -10 },
+              { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
+              2.42,
+            );
+
+            // Scene 3 — the question builds word by word (near-white)
+            tl.fromTo(
+              "#hook-question .q-base .qw",
+              { opacity: 0, yPercent: 70 },
+              {
+                opacity: 1,
+                yPercent: 0,
+                duration: 0.46,
+                ease: "power3.out",
+                stagger: 0.085,
+              },
+              3.5,
+            );
+
+            // flow accent hairline draws in beneath the line
+            tl.fromTo(
+              "#hook-hairline",
+              { scaleX: 0, opacity: 0 },
+              {
+                scaleX: 1,
+                opacity: 1,
+                duration: 0.6,
+                ease: "power2.out",
+              },
+              3.98,
+            );
+
+            // gradient-text-sweep — a single teal->blue pass crosses the line and settles.
+            // opacity gated to 0 until the sweep begins so the gradient twin never
+            // leaks over the beat words earlier in the frame.
+            tl.fromTo(
+              "#hook-question .q-sweep",
+              { backgroundPosition: "100% 50%", opacity: 0 },
+              {
+                backgroundPosition: "0% 50%",
+                opacity: 1,
+                duration: 0.72,
+                ease: "none",
+              },
+              4.24,
+            );
+
+            // short settle breath on the resolved question (finite, seek-safe)
+            tl.fromTo(
+              "#hook-question .q-stack",
+              { scale: 1 },
+              {
+                scale: 1.012,
+                duration: 0.5,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: 1,
+              },
+              4.4,
+            );
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines["01-hook"] = tl;
+          }
+
+          if (window.gsap) {
+            build();
+          } else {
+            window.addEventListener("load", build);
+          }
+        })();
+      </script>
+    </template>
+  </body>
+</html>

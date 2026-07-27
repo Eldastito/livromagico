@@ -1,0 +1,465 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/Inter-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url("assets/fonts/Inter-500.woff2") format("woff2");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #F5F8FC;
+    }
+
+    /* full-bleed ground lives on its own clip layer, never on #root */
+    #root .mec-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(120% 90% at 30% 22%, #0D1A2B 0%, #081320 62%),
+        #081320;
+    }
+
+    /* ── header ── */
+    #root .mec-header {
+      position: absolute;
+      left: 96px;
+      top: 118px;
+      width: 1120px;
+    }
+    #root .mec-eyebrow {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #13D8C7;
+      margin-bottom: 18px;
+      will-change: transform, opacity;
+    }
+    #root .mec-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 54px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #F5F8FC;
+      max-width: 1000px;
+      will-change: transform, opacity;
+    }
+
+    /* ── card stage (3D depth-scatter) ── */
+    #root .mec-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+    }
+    #root .mec-bloom {
+      position: absolute;
+      left: 340px;
+      top: 268px;
+      width: 1240px;
+      height: 540px;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(19, 216, 199, 0.30) 0%,
+        rgba(19, 216, 199, 0.08) 45%,
+        rgba(19, 216, 199, 0) 72%
+      );
+      will-change: transform, opacity;
+    }
+    #root .mec-float {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    #root .mec-cloud {
+      position: absolute;
+      left: 960px;
+      top: 540px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    #root .mec-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 400px;
+      min-height: 340px;
+      margin: 0;
+      padding: 40px 34px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 26px;
+      border-radius: 14px;
+      background: rgba(37, 99, 243, 0.08);
+      border: 1.5px solid rgba(19, 216, 199, 0.22);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    #root .mec-icon-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      background: rgba(19, 216, 199, 0.10);
+      border: 1px solid rgba(19, 216, 199, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #root .mec-icon {
+      width: 60px;
+      height: 60px;
+      display: block;
+    }
+    #root .mec-card-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #F5F8FC;
+    }
+    #root .mec-card-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.5;
+      color: #9BAEC1;
+    }
+
+    /* ── flow line ── */
+    #root .mec-flow {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #root .mec-flow-svg {
+      position: absolute;
+      left: 410px;
+      top: 712px;
+      width: 1100px;
+      height: 120px;
+      overflow: visible;
+    }
+    #root .mec-glow {
+      position: absolute;
+      left: 460px;
+      top: 732px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(19, 216, 199, 0.55) 0%,
+        rgba(19, 216, 199, 0.18) 45%,
+        rgba(19, 216, 199, 0) 72%
+      );
+      will-change: transform, opacity;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="04-mecanismo"
+    data-start="0"
+    data-duration="6"
+    data-width="1920"
+    data-height="1080"
+  >
+    <!-- full-bleed navy ground -->
+    <div class="clip mec-bg" id="mec-bg-layer" data-start="0" data-duration="6" data-track-index="0"></div>
+
+    <!-- header: eyebrow + headline -->
+    <div class="clip mec-header" id="mec-header-clip" data-start="0" data-duration="6" data-track-index="1">
+      <div class="mec-eyebrow" id="mec-eyebrow">Como funciona</div>
+      <div class="mec-title" id="mec-title">Uma conversa. Uma equipe inteira.</div>
+    </div>
+
+    <!-- flow line connecting the cards (behind cards) -->
+    <div class="clip mec-flow" id="mec-flow-clip" data-start="4" data-duration="2" data-track-index="2">
+      <svg class="mec-flow-svg" viewBox="0 0 1100 120" xmlns="http://www.w3.org/2000/svg">
+        <line
+          id="mec-line"
+          x1="90"
+          y1="60"
+          x2="1010"
+          y2="60"
+          stroke="#13D8C7"
+          stroke-width="3"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <circle id="mec-node-0" cx="90" cy="60" r="9" fill="#081320" stroke="#13D8C7" stroke-width="3" />
+        <circle id="mec-node-1" cx="550" cy="60" r="9" fill="#081320" stroke="#13D8C7" stroke-width="3" />
+        <circle id="mec-node-2" cx="1010" cy="60" r="9" fill="#081320" stroke="#13D8C7" stroke-width="3" />
+      </svg>
+      <div class="mec-glow" id="mec-glow"></div>
+    </div>
+
+    <!-- card stage -->
+    <div class="clip mec-stage" id="mec-stage-clip" data-start="1.6" data-duration="4.4" data-track-index="3">
+      <div class="mec-bloom" id="mec-bloom"></div>
+      <div class="mec-float" id="mec-float">
+        <div class="mec-cloud" id="mec-cloud">
+          <!-- Card 1 — a interface -->
+          <div class="mec-card" id="mec-card-0" data-target-x="-460" data-target-y="0">
+            <div class="mec-icon-wrap">
+              <svg class="mec-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="26" width="80" height="68" rx="12" fill="none" stroke="#13D8C7" stroke-width="4" />
+                <line x1="20" y1="46" x2="100" y2="46" stroke="#13D8C7" stroke-width="4" />
+                <circle cx="33" cy="36" r="3" fill="#9BAEC1" />
+                <circle cx="45" cy="36" r="3" fill="#9BAEC1" />
+                <line x1="34" y1="62" x2="74" y2="62" stroke="#9BAEC1" stroke-width="4" stroke-linecap="round" />
+                <line x1="34" y1="76" x2="58" y2="76" stroke="#9BAEC1" stroke-width="4" stroke-linecap="round" />
+                <circle id="mec-i1-ring" cx="84" cy="78" r="11" fill="none" stroke="#13D8C7" stroke-width="3" />
+                <circle id="mec-i1-dot" cx="84" cy="78" r="6" fill="#13D8C7" />
+              </svg>
+            </div>
+            <div class="mec-card-title">Diretor Executivo IA</div>
+            <div class="mec-card-sub">a interface</div>
+          </div>
+
+          <!-- Card 2 — o cerebro -->
+          <div class="mec-card" id="mec-card-1" data-target-x="0" data-target-y="0">
+            <div class="mec-icon-wrap">
+              <svg class="mec-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <g id="mec-i2-rotor">
+                  <line x1="60" y1="60" x2="60" y2="26" stroke="#13D8C7" stroke-width="3" />
+                  <line x1="60" y1="60" x2="31" y2="77" stroke="#13D8C7" stroke-width="3" />
+                  <line x1="60" y1="60" x2="89" y2="77" stroke="#13D8C7" stroke-width="3" />
+                  <circle cx="60" cy="26" r="8" fill="none" stroke="#13D8C7" stroke-width="4" />
+                  <circle cx="31" cy="77" r="8" fill="none" stroke="#13D8C7" stroke-width="4" />
+                  <circle cx="89" cy="77" r="8" fill="none" stroke="#13D8C7" stroke-width="4" />
+                </g>
+                <circle cx="60" cy="60" r="10" fill="#13D8C7" />
+              </svg>
+            </div>
+            <div class="mec-card-title">Orquestrador</div>
+            <div class="mec-card-sub">o cerebro</div>
+          </div>
+
+          <!-- Card 3 — a equipe -->
+          <div class="mec-card" id="mec-card-2" data-target-x="460" data-target-y="0">
+            <div class="mec-icon-wrap">
+              <svg class="mec-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <line x1="40" y1="54" x2="80" y2="54" stroke="#9BAEC1" stroke-width="2.5" opacity="0.6" />
+                <line x1="40" y1="54" x2="60" y2="84" stroke="#9BAEC1" stroke-width="2.5" opacity="0.6" />
+                <line x1="80" y1="54" x2="60" y2="84" stroke="#9BAEC1" stroke-width="2.5" opacity="0.6" />
+                <g id="mec-i3-a">
+                  <circle cx="40" cy="48" r="9" fill="none" stroke="#13D8C7" stroke-width="4" />
+                  <path d="M28 66 a12 12 0 0 1 24 0" fill="none" stroke="#13D8C7" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <g id="mec-i3-b">
+                  <circle cx="80" cy="48" r="9" fill="none" stroke="#13D8C7" stroke-width="4" />
+                  <path d="M68 66 a12 12 0 0 1 24 0" fill="none" stroke="#13D8C7" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <g id="mec-i3-c">
+                  <circle cx="60" cy="80" r="9" fill="none" stroke="#13D8C7" stroke-width="4" />
+                  <path d="M48 98 a12 12 0 0 1 24 0" fill="none" stroke="#13D8C7" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+            <div class="mec-card-title">Agentes especialistas</div>
+            <div class="mec-card-sub">a equipe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ── Scene 1 (0.0–1.6s): eyebrow + headline settle top-left ──
+      tl.fromTo(
+        "#mec-eyebrow",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
+        0.12
+      );
+      tl.fromTo(
+        "#mec-title",
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+        0.3
+      );
+
+      // ── Scene 2 (1.6–4.0s): three glassy cards self-assemble from a 3D depth cloud ──
+      var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+      var RADIUS = 340, Z_NEAR = 320, Z_FAR = -260, TUMBLE = 52;
+      var AST = 1.6, ADUR = 1.05, STAG = 0.15;
+      var cards = [
+        document.getElementById("mec-card-0"),
+        document.getElementById("mec-card-1"),
+        document.getElementById("mec-card-2")
+      ];
+      var n = cards.length;
+
+      // gentle cloud spin so the scatter has life while it collapses
+      tl.to(
+        document.getElementById("mec-cloud"),
+        { rotationY: 34, duration: ADUR + (n - 1) * STAG + 0.5, ease: "power1.out" },
+        AST
+      );
+
+      cards.forEach(function (el, i) {
+        var a = i * GOLDEN;
+        var depthT = n > 1 ? i / (n - 1) : 0;
+        var sx = Math.cos(a) * RADIUS;
+        var sy = Math.sin(a) * RADIUS;
+        var sz = Z_NEAR - depthT * (Z_NEAR - Z_FAR);
+        var rx = Math.sin(a) * TUMBLE;
+        var ry = Math.cos(a) * TUMBLE;
+        var tx = Number(el.dataset.targetX);
+        var ty = Number(el.dataset.targetY);
+        tl.fromTo(
+          el,
+          { xPercent: -50, yPercent: -50, x: sx, y: sy, z: sz, rotationX: rx, rotationY: ry, opacity: 0 },
+          { xPercent: -50, yPercent: -50, x: tx, y: ty, z: 0, rotationX: 0, rotationY: 0, opacity: 1, duration: ADUR, ease: "power3.out" },
+          AST + i * STAG
+        );
+      });
+
+      // ── svg-icon-enrichment: each icon wakes up as its card seats ──
+      // Icon 1 — pulsing status dot + lagging ring
+      (function () {
+        var dot = document.getElementById("mec-i1-dot");
+        var ring = document.getElementById("mec-i1-ring");
+        var s = { p: 0 };
+        tl.to(s, {
+          p: Math.PI * 2 * 2.5,
+          duration: 3.9,
+          ease: "none",
+          onUpdate: function () {
+            var sD = 1 + Math.sin(s.p) * 0.16;
+            var sR = 1 + Math.sin(s.p + Math.PI / 2) * 0.11;
+            dot.setAttribute("transform", "translate(84 78) scale(" + sD + ") translate(-84 -78)");
+            ring.setAttribute("transform", "translate(84 78) scale(" + sR + ") translate(-84 -78)");
+            ring.style.opacity = String(0.5 + Math.sin(s.p) * 0.35);
+          }
+        }, 2.05);
+      })();
+
+      // Icon 2 — orchestrator hub rotates slowly (non-integer revolutions)
+      (function () {
+        var rotor = document.getElementById("mec-i2-rotor");
+        var s = { deg: 0 };
+        tl.to(s, {
+          deg: 360 * 0.7,
+          duration: 3.85,
+          ease: "none",
+          onUpdate: function () {
+            rotor.setAttribute("transform", "rotate(" + s.deg + " 60 60)");
+          }
+        }, 2.2);
+      })();
+
+      // Icon 3 — three agents breathe with phase offset
+      (function () {
+        var els = [
+          document.getElementById("mec-i3-a"),
+          document.getElementById("mec-i3-b"),
+          document.getElementById("mec-i3-c")
+        ];
+        var centers = [[40, 54], [80, 54], [60, 86]];
+        var s = { p: 0 };
+        tl.to(s, {
+          p: Math.PI * 2 * 2.5,
+          duration: 3.7,
+          ease: "none",
+          onUpdate: function () {
+            for (var k = 0; k < els.length; k++) {
+              var sc = 1 + Math.sin(s.p + (k * Math.PI * 2) / 3) * 0.12;
+              var cx = centers[k][0], cy = centers[k][1];
+              els[k].setAttribute("transform", "translate(" + cx + " " + cy + ") scale(" + sc + ") translate(" + -cx + " " + -cy + ")");
+            }
+          }
+        }, 2.35);
+      })();
+
+      // soft bloom lands with the settled row
+      tl.fromTo(
+        "#mec-bloom",
+        { opacity: 0, scale: 0.86 },
+        { opacity: 0.28, scale: 1, duration: 1.0, ease: "power2.out" },
+        2.6
+      );
+
+      // gentle idle float on the settled cards (bounded finite sine, no yoyo)
+      (function () {
+        var fl = document.getElementById("mec-float");
+        var s = { p: 0 };
+        tl.to(s, {
+          p: Math.PI * 2 * 1.0,
+          duration: 3.0,
+          ease: "none",
+          onUpdate: function () {
+            fl.style.transform = "translateY(" + Math.sin(s.p) * 6 + "px)";
+          }
+        }, 3.0);
+      })();
+
+      // ── Scene 3 (4.0–6.0s): teal flow line draws left→right, glow sweep rides it ──
+      tl.fromTo(
+        "#mec-line",
+        { strokeDasharray: 920, strokeDashoffset: 920 },
+        { strokeDashoffset: 0, duration: 0.95, ease: "power1.inOut" },
+        4.1
+      );
+      tl.fromTo("#mec-node-0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.15);
+      tl.fromTo("#mec-node-1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.55);
+      tl.fromTo("#mec-node-2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.95);
+
+      // traveling glow sweep along the line (one pass, ambient-glow-bloom form B)
+      tl.fromTo(
+        "#mec-glow",
+        { x: 40, opacity: 0 },
+        { x: 960, opacity: 0.42, duration: 0.95, ease: "none" },
+        4.1
+      );
+      tl.to("#mec-glow", { opacity: 0, duration: 0.4, ease: "power1.in" }, 5.05);
+
+      window.__timelines["04-mecanismo"] = tl;
+    })();
+  </script>
+</template>
