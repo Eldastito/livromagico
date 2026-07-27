@@ -5,5 +5,8 @@ renders/frames/
 renders/*.tmp
 node_modules/
 
+# Per-frame snapshot stills — keep only the contact sheet
+snapshots/frame-*.png
+
 # Keep: index.html, compositions/, frame.md, STORYBOARD.md, BRIEF.md,
 # assets/, snapshots/contact-sheet.jpg, renders/video.mp4
