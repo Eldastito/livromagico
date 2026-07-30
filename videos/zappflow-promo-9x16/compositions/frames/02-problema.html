@@ -1,0 +1,349 @@
+<template>
+  <style>
+    /* ── Fonts: shipped woff2 (variable), project-root-relative src ── */
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2");
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url(assets/fonts/Inter-latin.woff2) format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ── Frame root — styled by #root (never a class on the root) ── */
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      color: #f5f8fc;
+      font-family: "Inter", system-ui, sans-serif;
+      container-type: size;
+    }
+
+    /* Full-bleed navy ground on a dedicated clip layer (not on #root) */
+    .f02-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(110% 70% at 50% 50%, #0d1a2b 0%, #081320 60%, #060f19 100%);
+    }
+
+    /* 3D scene — perspective lives on the ancestor of the transformed cloud */
+    .f02-scene {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1500px;
+    }
+    .f02-stage {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Tiles / marker icons — glassy navy cards, teal hairline borders */
+    .f02-tile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .f02-card {
+      background: rgba(37, 99, 243, 0.08);
+      border: 1.5px solid rgba(19, 216, 199, 0.22);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .f02-card .f02-hbar {
+      height: 9px;
+      border-radius: 4px;
+      background: rgba(19, 216, 199, 0.30);
+      margin-bottom: 12px;
+    }
+    .f02-card .f02-row {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(155, 174, 193, 0.28);
+      margin-bottom: 9px;
+    }
+    .f02-card .f02-row.short { width: 55%; }
+    .f02-card .f02-row.mid { width: 78%; }
+    .f02-card .f02-dot {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #13d8c7;
+    }
+    .f02-marker {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(37, 99, 243, 0.10);
+      border: 1.5px solid rgba(19, 216, 199, 0.30);
+    }
+    .f02-marker svg {
+      width: 46%;
+      height: 46%;
+      stroke: #13d8c7;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+    }
+
+    /* Ambient teal glow behind the cleared gap (true center) */
+    .f02-glow {
+      position: absolute;
+      left: 540px;
+      top: 960px;
+      width: 1080px;
+      height: 1080px;
+      margin-left: -540px;
+      margin-top: -540px;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side, rgba(19, 216, 199, 0.55) 0%, rgba(19, 132, 199, 0.22) 42%, rgba(8, 19, 32, 0) 72%);
+      will-change: transform, opacity;
+    }
+
+    /* The question — near-white Space Grotesk couplet in the gap */
+    .f02-question {
+      position: absolute;
+      left: 540px;
+      top: 960px;
+      transform: translate(-50%, -50%);
+      width: 940px;
+      text-align: center;
+    }
+    .f02-accent {
+      width: 96px;
+      height: 5px;
+      border-radius: 2px;
+      margin: 0 auto 34px;
+      background: linear-gradient(90deg, #13d8c7 0%, #2563f3 100%);
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+    }
+    .f02-line {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 92px;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: #f5f8fc;
+      will-change: transform, opacity;
+    }
+    .f02-line .f02-em { color: #13d8c7; }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="02-problema"
+    data-start="0"
+    data-duration="5.5"
+    data-width="1080"
+    data-height="1920"
+  >
+    <!-- Full-bleed navy ground -->
+    <div class="f02-bg clip" id="f02-bg" data-start="0" data-duration="5.5" data-track-index="0"></div>
+
+    <!-- Scene 1–2: the clutter field (scatter-assemble, then shoved to top/bottom + edges) -->
+    <div class="f02-scene clip" id="f02-scene" data-start="0" data-duration="5.5" data-track-index="1">
+      <div class="f02-stage" id="f02-stage">
+        <!-- cards -->
+        <div class="f02-tile f02-card" style="width:250px;height:158px" data-cx="-150" data-cy="-300" data-ex="-560" data-ey="-880" data-rz="-4">
+          <div class="f02-hbar" style="width:62%"></div>
+          <div class="f02-row mid"></div>
+          <div class="f02-row short"></div>
+          <div class="f02-dot"></div>
+        </div>
+        <div class="f02-tile f02-card" style="width:228px;height:146px" data-cx="168" data-cy="-336" data-ex="560" data-ey="-900" data-rz="5">
+          <div class="f02-hbar" style="width:48%"></div>
+          <div class="f02-row"></div>
+          <div class="f02-row mid"></div>
+          <div class="f02-dot"></div>
+        </div>
+        <div class="f02-tile f02-card" style="width:210px;height:134px" data-cx="-140" data-cy="322" data-ex="-580" data-ey="880" data-rz="6">
+          <div class="f02-hbar" style="width:54%"></div>
+          <div class="f02-row short"></div>
+          <div class="f02-row mid"></div>
+        </div>
+        <div class="f02-tile f02-card" style="width:238px;height:150px" data-cx="150" data-cy="356" data-ex="560" data-ey="900" data-rz="-6">
+          <div class="f02-hbar" style="width:58%"></div>
+          <div class="f02-row mid"></div>
+          <div class="f02-row short"></div>
+          <div class="f02-dot"></div>
+        </div>
+        <div class="f02-tile f02-card" style="width:202px;height:128px" data-cx="-286" data-cy="-88" data-ex="-660" data-ey="-360" data-rz="3">
+          <div class="f02-hbar" style="width:50%"></div>
+          <div class="f02-row short"></div>
+        </div>
+        <div class="f02-tile f02-card" style="width:196px;height:126px" data-cx="272" data-cy="70" data-ex="660" data-ey="340" data-rz="-3">
+          <div class="f02-hbar" style="width:46%"></div>
+          <div class="f02-row mid"></div>
+        </div>
+        <!-- marker icons (density markers) -->
+        <div class="f02-tile f02-marker" style="width:78px;height:78px" data-cx="-36" data-cy="-470" data-ex="-320" data-ey="-940" data-rz="0">
+          <svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V5M18 20v-7" /></svg>
+        </div>
+        <div class="f02-tile f02-marker" style="width:74px;height:74px" data-cx="52" data-cy="486" data-ex="340" data-ey="940" data-rz="0">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.5 20a1.6 1.6 0 0 0 3 0" /></svg>
+        </div>
+        <div class="f02-tile f02-marker" style="width:70px;height:70px" data-cx="-330" data-cy="150" data-ex="-720" data-ey="520" data-rz="0">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10" /></svg>
+        </div>
+        <div class="f02-tile f02-marker" style="width:76px;height:76px" data-cx="318" data-cy="-150" data-ex="720" data-ey="-520" data-rz="0">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        </div>
+        <div class="f02-tile f02-marker" style="width:66px;height:66px" data-cx="8" data-cy="16" data-ex="0" data-ey="-980" data-rz="0">
+          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ambient teal glow behind the gap -->
+    <div class="f02-glow clip" id="f02-glow" data-start="2" data-duration="3.5" data-track-index="2"></div>
+
+    <!-- Scene 3: the question builds in the cleared band -->
+    <div class="f02-question clip" id="f02-question" data-start="3" data-duration="2.5" data-track-index="3">
+      <div class="f02-accent" id="f02-accent"></div>
+      <div class="f02-line" id="f02-line1">Dado demais.</div>
+      <div class="f02-line" id="f02-line2">Decis&atilde;o de <span class="f02-em">menos</span>.</div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      var CID = "02-problema";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ── depth-scatter-assemble params ──
+      var RADIUS = 680;
+      var Z_NEAR = 420;
+      var Z_FAR = -440;
+      var TUMBLE = 68;
+      var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+      var tiles = gsap.utils.toArray("#f02-stage .f02-tile");
+      var n = tiles.length;
+
+      // 1) PARK each tile in the 3D depth-cloud before any tween (index-derived, deterministic)
+      tiles.forEach(function (el, i) {
+        var a = i * GOLDEN;
+        var depthT = n > 1 ? i / (n - 1) : 0;
+        var rz = Number(el.dataset.rz) || 0;
+        gsap.set(el, {
+          xPercent: -50,
+          yPercent: -50,
+          x: Math.cos(a) * RADIUS,
+          y: Math.sin(a) * RADIUS,
+          z: Z_NEAR - depthT * (Z_NEAR - Z_FAR),
+          rotationX: Math.sin(a) * TUMBLE,
+          rotationY: Math.cos(a) * TUMBLE,
+          rotation: rz,
+          opacity: 0,
+        });
+      });
+
+      // Cloud has life during assembly + a slight zoom-out as density rises
+      tl.fromTo(
+        "#f02-stage",
+        { scale: 1.06, rotationY: -8 },
+        { scale: 0.98, rotationY: 14, duration: 2.0, ease: "power1.out" },
+        0
+      );
+
+      // 2) SCENE 1 — ASSEMBLE: cloud point -> clustered clutter field (index stagger = piling in)
+      tiles.forEach(function (el, i) {
+        tl.to(
+          el,
+          {
+            x: Number(el.dataset.cx),
+            y: Number(el.dataset.cy),
+            z: 0,
+            rotationX: 0,
+            rotationY: 0,
+            opacity: 1,
+            duration: 1.05,
+            ease: "power3.out",
+          },
+          0.05 + i * 0.07
+        );
+      });
+
+      // 3) SCENE 2 — SHOVE (center-outward-expansion, reactive): cluster -> top/bottom + edges, clearing the band
+      tiles.forEach(function (el, i) {
+        tl.fromTo(
+          el,
+          {
+            xPercent: -50,
+            yPercent: -50,
+            x: Number(el.dataset.cx),
+            y: Number(el.dataset.cy),
+            scale: 1,
+            opacity: 1,
+          },
+          {
+            x: Number(el.dataset.ex),
+            y: Number(el.dataset.ey),
+            scale: 0.82,
+            opacity: 0.3,
+            duration: 1.05,
+            ease: "power3.out",
+          },
+          2.0 + i * 0.03
+        );
+      });
+
+      // ambient-glow-bloom — teal lights up behind the gap, landing as the shove opens it (bloom-and-hold)
+      tl.fromTo(
+        "#f02-glow",
+        { opacity: 0, scale: 0.86 },
+        { opacity: 0.36, scale: 1, duration: 1.05, ease: "power2.out" },
+        2.15
+      );
+
+      // 4) SCENE 3 — the question builds in two parts in the cleared band
+      tl.fromTo(
+        "#f02-accent",
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" },
+        3.05
+      );
+      tl.fromTo(
+        "#f02-line1",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+        3.35
+      );
+      tl.fromTo(
+        "#f02-line2",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+        3.95
+      );
+
+      window.__timelines[CID] = tl;
+    })();
+  </script>
+</template>
