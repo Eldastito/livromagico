@@ -1,0 +1,55 @@
+<template data-composition-id="03-virada">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .vd-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 60% at 50% 58%, #0d1a2b 0%, #081320 62%, #060f19 100%); }
+    .vd-q { position:absolute; left:90px; right:90px; top:560px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:66px; line-height:1.14;
+      letter-spacing:-0.025em; color:#f5f8fc; will-change:transform,opacity; }
+    .vd-q .hl { color:#13d8c7; }
+    .vd-glow { position:absolute; left:540px; top:1180px; width:620px; height:620px;
+      margin-left:-310px; margin-top:-310px; border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle, rgba(19,216,199,0.5) 0%, rgba(37,99,243,0.24) 40%, rgba(8,19,32,0) 70%);
+      will-change:transform,opacity; }
+    .vd-mark-wrap { position:absolute; left:540px; top:1180px; width:300px; height:300px;
+      margin-left:-150px; margin-top:-150px; will-change:transform,opacity; }
+    .vd-mark { width:300px; height:300px; overflow:visible; }
+    .vd-mark path { fill:none; stroke-width:15; stroke-linecap:round; stroke-linejoin:round; }
+    #vd-z-top { stroke:#13D8C7; } #vd-z-diag { stroke:#2563F3; } #vd-z-bot { stroke:#FFB133; }
+  </style>
+  <div id="root" data-composition-id="03-virada" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+    <div class="vd-bg clip" id="vd-bg" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div class="vd-q clip" id="vd-q" data-start="0" data-duration="4" data-track-index="1">
+      E se o seu negócio tivesse um <span class="hl">Diretor de IA?</span>
+    </div>
+    <div class="vd-glow clip" id="vd-glow" data-start="0" data-duration="4" data-track-index="2"></div>
+    <div class="vd-mark-wrap clip" id="vd-mark-wrap" data-start="0" data-duration="4" data-track-index="3">
+      <svg class="vd-mark" id="vd-mark" viewBox="0 0 206 206" xmlns="http://www.w3.org/2000/svg">
+        <path id="vd-z-top"  d="M 46 56 C 84 48, 122 48, 160 56" />
+        <path id="vd-z-diag" d="M 160 56 C 128 84, 78 122, 46 150" />
+        <path id="vd-z-bot"  d="M 46 150 C 84 158, 122 158, 160 150" />
+      </svg>
+    </div>
+  </div>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="03-virada";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+      tl.fromTo("#vd-q",{opacity:0,y:26},{opacity:1,y:0,duration:0.7,ease:"power3.out"},0.15);
+
+      var paths = document.querySelectorAll("#vd-mark path");
+      paths.forEach(function(p){ var L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L; });
+      tl.fromTo("#vd-mark-wrap",{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},1.0);
+      paths.forEach(function(p,i){
+        tl.to(p,{strokeDashoffset:0,duration:1.0,ease:"power2.inOut"}, 1.05 + i*0.28);
+      });
+      tl.fromTo("#vd-glow",{opacity:0,scale:0.8},{opacity:0.4,scale:1,duration:0.9,ease:"power2.out"},1.2);
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>

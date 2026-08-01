@@ -1,0 +1,104 @@
+<template data-composition-id="05-revenue">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .rv-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 62% at 50% 34%, #0d1a2b 0%, #081320 60%, #060f19 100%); }
+
+    .rv-eyebrow { position:absolute; left:0; right:0; top:150px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:27px;
+      letter-spacing:0.15em; text-transform:uppercase; color:#13d8c7; will-change:transform,opacity; }
+    .rv-eyebrow .dot { display:inline-block; width:12px; height:12px; border-radius:50%;
+      background:#13d8c7; margin-right:14px; vertical-align:middle; box-shadow:0 0 14px rgba(19,216,199,.7); }
+
+    .rv-card { position:absolute; left:40px; top:250px; width:1000px;
+      border-radius:20px; overflow:hidden; background:#0e1c2e;
+      border:1px solid rgba(19,216,199,0.28); box-shadow:0 30px 80px rgba(0,0,0,0.5); will-change:transform,opacity; }
+    .rv-bar { height:52px; background:#0a1626; display:flex; align-items:center; padding:0 20px;
+      border-bottom:1px solid rgba(155,174,193,0.14); }
+    .rv-bar .d { width:13px; height:13px; border-radius:50%; margin-right:10px; }
+    .rv-url { margin-left:22px; height:30px; flex:1; max-width:560px; border-radius:100px;
+      background:#132234; display:flex; align-items:center; padding:0 18px; color:#9baec1; font-size:17px; }
+    .rv-shotwrap { position:relative; width:1000px; height:498px; overflow:hidden; }
+    .rv-inner { position:absolute; inset:0; transform-origin:42% 36%; will-change:transform; }
+    .rv-inner img { display:block; width:1000px; height:498px; }
+    .rv-ring { position:absolute; left:23%; top:24%; width:16.5%; height:15%;
+      border:3px solid #13d8c7; border-radius:10px;
+      box-shadow:0 0 0 3px rgba(19,216,199,.18), 0 0 26px rgba(19,216,199,.5); will-change:transform,opacity; }
+    .rv-ring2 { position:absolute; left:66.5%; top:41%; width:21%; height:42%;
+      border:2px solid rgba(37,99,243,0.75); border-radius:12px;
+      box-shadow:0 0 22px rgba(37,99,243,.4); will-change:transform,opacity; }
+
+    .rv-chip { position:absolute; left:90px; top:900px; width:900px; box-sizing:border-box;
+      padding:30px 34px; border-radius:20px; background:rgba(37,99,243,0.10);
+      border:1.5px solid rgba(19,216,199,0.32); will-change:transform,opacity; }
+    .rv-chip .l1 { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:56px;
+      color:#f5f8fc; letter-spacing:-0.02em; line-height:1.05; }
+    .rv-chip .l1 .hl { color:#13d8c7; }
+    .rv-chip .l2 { margin-top:12px; font-family:"Inter"; font-weight:500; font-size:30px; color:#9baec1; }
+
+    .rv-cap { position:absolute; left:90px; right:90px; top:1180px; }
+    .rv-cap .h { font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:56px;
+      line-height:1.12; letter-spacing:-0.025em; color:#f5f8fc; will-change:transform,opacity; }
+    .rv-cap .hline { width:120px; height:5px; border-radius:3px; margin-top:26px;
+      background:linear-gradient(90deg,#13d8c7,#2563f3); transform-origin:0 50%; will-change:transform,opacity; }
+  </style>
+
+  <div id="root" data-composition-id="05-revenue" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+    <div class="rv-bg clip" id="rv-bg" data-start="0" data-duration="6" data-track-index="0"></div>
+
+    <div class="rv-eyebrow clip" id="rv-eyebrow" data-start="0" data-duration="6" data-track-index="1">
+      <span class="dot"></span>POR DENTRO · REVENUE INTELLIGENCE
+    </div>
+
+    <div class="rv-card clip" id="rv-card" data-start="0" data-duration="6" data-track-index="2">
+      <div class="rv-bar">
+        <span class="d" style="background:#f56c78"></span>
+        <span class="d" style="background:#ffb133"></span>
+        <span class="d" style="background:#13d8c7"></span>
+        <span class="rv-url">app.zappflow.ai/revenue-intelligence</span>
+      </div>
+      <div class="rv-shotwrap">
+        <div class="rv-inner" id="rv-inner">
+          <img src="assets/screens/revenue.png" alt="Revenue Intelligence" />
+          <div class="rv-ring2" id="rv-ring2"></div>
+          <div class="rv-ring" id="rv-ring"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-chip clip" id="rv-chip" data-start="0" data-duration="6" data-track-index="3">
+      <div class="l1"><span class="hl">R$ 117</span> em risco</div>
+      <div class="l2">o Diretor Executivo IA aponta — e recupera</div>
+    </div>
+
+    <div class="rv-cap clip" id="rv-cap" data-start="0" data-duration="6" data-track-index="4">
+      <div class="h" id="rv-caph">Onde você perde<br/>dinheiro, agora visível.</div>
+      <div class="hline" id="rv-capline"></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="05-revenue";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+
+      tl.fromTo("#rv-eyebrow",{opacity:0,y:-16},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.1);
+      tl.fromTo("#rv-card",{opacity:0,y:48,scale:0.96},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out"},0.25);
+      tl.fromTo("#rv-inner",{scale:1},{scale:1.11,duration:4.5,ease:"power1.inOut"},0.95);
+      tl.fromTo("#rv-ring2",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},1.25);
+      tl.fromTo("#rv-ring",{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},1.5);
+      tl.fromTo("#rv-ring",{filter:"drop-shadow(0 0 0 rgba(19,216,199,0))"},{filter:"drop-shadow(0 0 10px rgba(19,216,199,0.5))",duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1},2.0);
+      tl.fromTo("#rv-chip",{opacity:0,y:34},{opacity:1,y:0,duration:0.55,ease:"power3.out"},1.85);
+      tl.fromTo("#rv-caph",{opacity:0,y:26},{opacity:1,y:0,duration:0.6,ease:"power3.out"},2.45);
+      tl.fromTo("#rv-capline",{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:0.6,ease:"power2.out"},2.9);
+
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>
