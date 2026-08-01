@@ -1,0 +1,109 @@
+<template data-composition-id="04-atendimento">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+
+    #root {
+      position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size;
+    }
+    .at-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 62% at 50% 34%, #0d1a2b 0%, #081320 60%, #060f19 100%); }
+
+    /* eyebrow */
+    .at-eyebrow { position:absolute; left:0; right:0; top:150px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:30px;
+      letter-spacing:0.16em; text-transform:uppercase; color:#13d8c7; will-change:transform,opacity; }
+    .at-eyebrow .dot { display:inline-block; width:12px; height:12px; border-radius:50%;
+      background:#13d8c7; margin-right:14px; vertical-align:middle; box-shadow:0 0 14px rgba(19,216,199,.7); }
+
+    /* browser chrome card */
+    .at-card { position:absolute; left:40px; top:250px; width:1000px;
+      border-radius:20px; overflow:hidden; background:#0e1c2e;
+      border:1px solid rgba(19,216,199,0.28); box-shadow:0 30px 80px rgba(0,0,0,0.5);
+      will-change:transform,opacity; }
+    .at-bar { height:52px; background:#0a1626; display:flex; align-items:center; padding:0 20px;
+      border-bottom:1px solid rgba(155,174,193,0.14); }
+    .at-bar .d { width:13px; height:13px; border-radius:50%; margin-right:10px; }
+    .at-url { margin-left:22px; height:30px; flex:1; max-width:560px; border-radius:100px;
+      background:#132234; display:flex; align-items:center; padding:0 18px; color:#9baec1;
+      font-size:17px; font-family:"Inter"; }
+    .at-shotwrap { position:relative; width:1000px; height:497px; overflow:hidden; }
+    .at-inner { position:absolute; inset:0; transform-origin:37% 24%; will-change:transform; }
+    .at-inner img { display:block; width:1000px; height:497px; }
+    .at-ring { position:absolute; left:29%; top:12%; width:18%; height:30%;
+      border:3px solid #13d8c7; border-radius:10px; box-shadow:0 0 0 3px rgba(19,216,199,.18), 0 0 26px rgba(19,216,199,.5);
+      will-change:transform,opacity; }
+
+    /* callout chip */
+    .at-chip { position:absolute; left:90px; top:895px; width:900px; box-sizing:border-box;
+      padding:30px 34px; border-radius:20px; background:rgba(37,99,243,0.10);
+      border:1.5px solid rgba(19,216,199,0.32); will-change:transform,opacity; }
+    .at-chip .l1 { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:52px;
+      color:#f5f8fc; letter-spacing:-0.02em; line-height:1.05; }
+    .at-chip .l1 .hl { color:#13d8c7; }
+    .at-chip .l2 { margin-top:12px; font-family:"Inter"; font-weight:500; font-size:30px; color:#9baec1; }
+
+    /* caption */
+    .at-cap { position:absolute; left:90px; right:90px; top:1170px; text-align:left; }
+    .at-cap .h { font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:58px;
+      line-height:1.12; letter-spacing:-0.025em; color:#f5f8fc; will-change:transform,opacity; }
+    .at-cap .hline { width:120px; height:5px; border-radius:3px; margin-top:26px;
+      background:linear-gradient(90deg,#13d8c7,#2563f3); transform-origin:0 50%; will-change:transform,opacity; }
+  </style>
+
+  <div id="root" data-composition-id="04-atendimento" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+    <div class="at-bg clip" id="at-bg" data-start="0" data-duration="5" data-track-index="0"></div>
+
+    <div class="at-eyebrow clip" id="at-eyebrow" data-start="0" data-duration="5" data-track-index="1">
+      <span class="dot"></span>POR DENTRO · ATENDIMENTO
+    </div>
+
+    <div class="at-card clip" id="at-card" data-start="0" data-duration="5" data-track-index="2">
+      <div class="at-bar">
+        <span class="d" style="background:#f56c78"></span>
+        <span class="d" style="background:#ffb133"></span>
+        <span class="d" style="background:#13d8c7"></span>
+        <span class="at-url">app.zappflow.ai/atendimento</span>
+      </div>
+      <div class="at-shotwrap">
+        <div class="at-inner" id="at-inner">
+          <img src="assets/screens/atendimento.png" alt="Atendimento" />
+          <div class="at-ring" id="at-ring"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="at-chip clip" id="at-chip" data-start="0" data-duration="5" data-track-index="3">
+      <div class="l1">IA atende e <span class="hl">qualifica</span></div>
+      <div class="l2">resposta em segundos · 24/7 no WhatsApp</div>
+    </div>
+
+    <div class="at-cap clip" id="at-cap" data-start="0" data-duration="5" data-track-index="4">
+      <div class="h" id="at-caph">Cada lead respondido<br/>na hora.</div>
+      <div class="hline" id="at-capline"></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="04-atendimento";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+
+      tl.fromTo("#at-eyebrow",{opacity:0,y:-16},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.1);
+      tl.fromTo("#at-card",{opacity:0,y:48,scale:0.96},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out"},0.25);
+      // slow push-in toward the "IA Atendendo" column
+      tl.fromTo("#at-inner",{scale:1},{scale:1.10,duration:3.6,ease:"power1.inOut"},0.95);
+      // highlight ring draws in after the shot settles
+      tl.fromTo("#at-ring",{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},1.35);
+      tl.fromTo("#at-ring",{filter:"drop-shadow(0 0 0 rgba(19,216,199,0))"},{filter:"drop-shadow(0 0 10px rgba(19,216,199,0.5))",duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1},1.9);
+      tl.fromTo("#at-chip",{opacity:0,y:34},{opacity:1,y:0,duration:0.55,ease:"power3.out"},1.7);
+      tl.fromTo("#at-caph",{opacity:0,y:26},{opacity:1,y:0,duration:0.6,ease:"power3.out"},2.25);
+      tl.fromTo("#at-capline",{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:0.6,ease:"power2.out"},2.7);
+
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>

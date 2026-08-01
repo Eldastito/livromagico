@@ -1,0 +1,124 @@
+<template data-composition-id="06-visao">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .vs-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 60% at 50% 30%, #0d1a2b 0%, #081320 60%, #060f19 100%); }
+
+    .vs-eyebrow { position:absolute; left:0; right:0; top:140px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:28px;
+      letter-spacing:0.15em; text-transform:uppercase; color:#13d8c7; will-change:transform,opacity; }
+    .vs-eyebrow .dot { display:inline-block; width:12px; height:12px; border-radius:50%;
+      background:#13d8c7; margin-right:14px; vertical-align:middle; box-shadow:0 0 14px rgba(19,216,199,.7); }
+
+    .vs-card { position:absolute; left:40px; top:220px; width:1000px;
+      border-radius:20px; overflow:hidden; background:#0e1c2e;
+      border:1px solid rgba(19,216,199,0.28); box-shadow:0 30px 80px rgba(0,0,0,0.5); will-change:transform,opacity; }
+    .vs-bar { height:52px; background:#0a1626; display:flex; align-items:center; padding:0 20px;
+      border-bottom:1px solid rgba(155,174,193,0.14); }
+    .vs-bar .d { width:13px; height:13px; border-radius:50%; margin-right:10px; }
+    .vs-url { margin-left:22px; height:30px; flex:1; max-width:560px; border-radius:100px;
+      background:#132234; display:flex; align-items:center; padding:0 18px; color:#9baec1; font-size:17px; }
+    .vs-shotwrap { position:relative; width:1000px; height:496px; overflow:hidden; }
+    .vs-inner { position:absolute; inset:0; transform-origin:56% 62%; will-change:transform; }
+    .vs-inner img { display:block; width:1000px; height:496px; }
+    .vs-ring { position:absolute; left:55%; top:52%; width:15.5%; height:17%;
+      border:3px solid #13d8c7; border-radius:10px;
+      box-shadow:0 0 0 3px rgba(19,216,199,.18), 0 0 26px rgba(19,216,199,.5); will-change:transform,opacity; }
+
+    .vs-chip { position:absolute; left:90px; top:800px; width:900px; box-sizing:border-box;
+      padding:26px 34px; border-radius:20px; background:rgba(37,99,243,0.10);
+      border:1.5px solid rgba(19,216,199,0.32); will-change:transform,opacity; }
+    .vs-chip .l1 { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:52px;
+      color:#f5f8fc; letter-spacing:-0.02em; line-height:1.05; }
+    .vs-chip .l1 .hl { color:#13d8c7; }
+    .vs-chip .l2 { margin-top:10px; font-family:"Inter"; font-weight:500; font-size:29px; color:#9baec1; }
+
+    .vs-cap { position:absolute; left:90px; right:90px; top:1010px;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:50px;
+      line-height:1.1; letter-spacing:-0.02em; color:#f5f8fc; will-change:transform,opacity; }
+
+    .vs-breadeye { position:absolute; left:90px; top:1150px;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:24px;
+      letter-spacing:0.14em; text-transform:uppercase; color:#9baec1; will-change:transform,opacity; }
+
+    .vs-thumbs { position:absolute; left:50px; top:1210px; width:980px; }
+    .vs-thumb { position:absolute; width:300px; will-change:transform,opacity; }
+    .vs-thumb .pic { width:300px; height:150px; border-radius:12px; overflow:hidden;
+      border:1px solid rgba(19,216,199,0.28); background:#0e1c2e; }
+    .vs-thumb .pic img { display:block; width:300px; height:auto; }
+    .vs-thumb .lbl { margin-top:12px; text-align:center; font-family:"Inter"; font-weight:500;
+      font-size:24px; color:#c7d4e1; }
+  </style>
+
+  <div id="root" data-composition-id="06-visao" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+    <div class="vs-bg clip" id="vs-bg" data-start="0" data-duration="5.5" data-track-index="0"></div>
+
+    <div class="vs-eyebrow clip" id="vs-eyebrow" data-start="0" data-duration="5.5" data-track-index="1">
+      <span class="dot"></span>POR DENTRO · VISÃO GERAL
+    </div>
+
+    <div class="vs-card clip" id="vs-card" data-start="0" data-duration="5.5" data-track-index="2">
+      <div class="vs-bar">
+        <span class="d" style="background:#f56c78"></span>
+        <span class="d" style="background:#ffb133"></span>
+        <span class="d" style="background:#13d8c7"></span>
+        <span class="vs-url">app.zappflow.ai/dashboard</span>
+      </div>
+      <div class="vs-shotwrap">
+        <div class="vs-inner" id="vs-inner">
+          <img src="assets/screens/dashboard.png" alt="Dashboard" />
+          <div class="vs-ring" id="vs-ring"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vs-chip clip" id="vs-chip" data-start="0" data-duration="5.5" data-track-index="3">
+      <div class="l1"><span class="hl">81 respostas</span> da IA</div>
+      <div class="l2">+ a próxima ação já recomendada</div>
+    </div>
+
+    <div class="vs-cap clip" id="vs-cap" data-start="0" data-duration="5.5" data-track-index="4">Seus números e o próximo passo.</div>
+
+    <div class="vs-breadeye clip" id="vs-breadeye" data-start="0" data-duration="5.5" data-track-index="5">Um núcleo · cada vertical</div>
+
+    <div class="vs-thumbs clip" id="vs-thumbs" data-start="0" data-duration="5.5" data-track-index="6">
+      <div class="vs-thumb" id="vs-t1" style="left:0">
+        <div class="pic"><img src="assets/screens/canais.png" alt="Canais" /></div>
+        <div class="lbl">WhatsApp + Insta</div>
+      </div>
+      <div class="vs-thumb" id="vs-t2" style="left:340px">
+        <div class="pic"><img src="assets/screens/clinica.png" alt="Clínica" /></div>
+        <div class="lbl">Clínica</div>
+      </div>
+      <div class="vs-thumb" id="vs-t3" style="left:680px">
+        <div class="pic"><img src="assets/screens/balcao.png" alt="Balcão" /></div>
+        <div class="lbl">Varejo / Balcão</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="06-visao";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+
+      tl.fromTo("#vs-eyebrow",{opacity:0,y:-16},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.1);
+      tl.fromTo("#vs-card",{opacity:0,y:44,scale:0.96},{opacity:1,y:0,scale:1,duration:0.65,ease:"power3.out"},0.25);
+      tl.fromTo("#vs-inner",{scale:1},{scale:1.10,duration:4.0,ease:"power1.inOut"},0.9);
+      tl.fromTo("#vs-ring",{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},1.35);
+      tl.fromTo("#vs-ring",{filter:"drop-shadow(0 0 0 rgba(19,216,199,0))"},{filter:"drop-shadow(0 0 10px rgba(19,216,199,0.5))",duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1},1.9);
+      tl.fromTo("#vs-chip",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.55);
+      tl.fromTo("#vs-cap",{opacity:0,y:24},{opacity:1,y:0,duration:0.55,ease:"power3.out"},2.05);
+      tl.fromTo("#vs-breadeye",{opacity:0,y:16},{opacity:1,y:0,duration:0.45,ease:"power2.out"},2.45);
+      tl.fromTo(["#vs-t1","#vs-t2","#vs-t3"],{opacity:0,y:34,scale:0.94},{opacity:1,y:0,scale:1,duration:0.55,ease:"power3.out",stagger:0.13},2.6);
+
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>
