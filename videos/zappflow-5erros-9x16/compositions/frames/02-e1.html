@@ -1,0 +1,129 @@
+<template data-composition-id="02-e1">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .e-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 55% at 50% 24%, #1a1420 0%, #0d1520 44%, #060f19 100%); }
+    /* teal wash that blooms in when the solution arrives */
+    .e-relief { position:absolute; inset:0; pointer-events:none;
+      background: radial-gradient(110% 46% at 50% 76%, rgba(19,216,199,0.16) 0%, rgba(8,19,32,0) 68%);
+      will-change:opacity; }
+
+    /* error label */
+    .e-badge { position:absolute; left:90px; top:110px; display:flex; align-items:center;
+      will-change:transform,opacity; }
+    .e-badge .n { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:34px;
+      letter-spacing:0.10em; color:#f56c78; text-transform:uppercase; }
+    .e-badge .bar { width:64px; height:3px; margin-left:20px; background:rgba(245,108,120,0.6); }
+
+    .e-title { position:absolute; left:88px; right:88px; top:172px;
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:60px; line-height:1.08;
+      letter-spacing:-0.03em; color:#f5f8fc; will-change:transform,opacity; }
+
+    .e-sinal { position:absolute; left:88px; right:88px; top:362px;
+      padding-left:26px; border-left:4px solid #f56c78;
+      font-family:"Inter"; font-weight:400; font-size:29px; line-height:1.4; color:#c0a9ad;
+      will-change:transform,opacity; }
+
+    /* the turn */
+    .e-turn { position:absolute; left:88px; right:88px; top:540px; display:flex; align-items:center;
+      will-change:transform,opacity; }
+    .e-turn .arrow { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:32px;
+      color:#13d8c7; margin-right:16px; }
+    .e-turn .lbl { font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:25px;
+      letter-spacing:0.13em; text-transform:uppercase; color:#13d8c7; }
+
+    /* browser card */
+    .e-card { position:absolute; left:40px; top:610px; width:1000px;
+      border-radius:20px; overflow:hidden; background:#0e1c2e;
+      border:1px solid rgba(19,216,199,0.28); box-shadow:0 30px 80px rgba(0,0,0,0.55);
+      will-change:transform,opacity; }
+    .e-bar { height:52px; background:#0a1626; display:flex; align-items:center; padding:0 20px;
+      border-bottom:1px solid rgba(155,174,193,0.14); }
+    .e-bar .d { width:13px; height:13px; border-radius:50%; margin-right:10px; }
+    .e-url { margin-left:22px; height:30px; flex:1; max-width:560px; border-radius:100px;
+      background:#132234; display:flex; align-items:center; padding:0 18px; color:#9baec1; font-size:17px; }
+    .e-shotwrap { position:relative; width:1000px; height:497px; overflow:hidden; }
+    .e-inner { position:absolute; inset:0; transform-origin:55% 76%; will-change:transform; }
+    .e-inner img { display:block; width:1000px; height:497px; }
+    .e-ring { position:absolute; left:26.5%; top:73%; width:57.5%; height:9%;
+      border:3px solid #13d8c7; border-radius:10px;
+      box-shadow:0 0 0 3px rgba(19,216,199,.18), 0 0 26px rgba(19,216,199,.5); will-change:transform,opacity; }
+
+    /* solution chip */
+    .e-chip { position:absolute; left:88px; top:1250px; width:904px; box-sizing:border-box;
+      padding:30px 34px; border-radius:20px; background:rgba(19,216,199,0.10);
+      border:1.5px solid rgba(19,216,199,0.38); will-change:transform,opacity; }
+    .e-chip .l1 { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:48px;
+      color:#f5f8fc; letter-spacing:-0.02em; line-height:1.08; }
+    .e-chip .l1 .hl { color:#13d8c7; }
+    .e-chip .l2 { margin-top:12px; font-family:"Inter"; font-weight:500; font-size:29px;
+      line-height:1.3; color:#9baec1; }
+  </style>
+
+  <div id="root" data-composition-id="02-e1" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+    <div class="e-bg clip" id="e-bg-01" data-start="0" data-duration="6" data-track-index="0"></div>
+    <div class="e-relief clip" id="e-relief-01" data-start="0" data-duration="6" data-track-index="1"></div>
+
+    <div class="e-badge clip" id="e-badge-01" data-start="0" data-duration="6" data-track-index="2">
+      <span class="n">Erro 01</span><span class="bar"></span>
+    </div>
+
+    <div class="e-title clip" id="e-title-01" data-start="0" data-duration="6" data-track-index="3">Administrar sem planejamento.</div>
+    <div class="e-sinal clip" id="e-sinal-01" data-start="0" data-duration="6" data-track-index="4">Sinal: a empresa trabalha muito, mas não sabe exatamente onde quer chegar.</div>
+
+    <div class="e-turn clip" id="e-turn-01" data-start="0" data-duration="6" data-track-index="5">
+      <span class="arrow">&#8594;</span><span class="lbl">A solução no ZappFlow</span>
+    </div>
+
+    <div class="e-card clip" id="e-card-01" data-start="0" data-duration="6" data-track-index="6">
+      <div class="e-bar">
+        <span class="d" style="background:#f56c78"></span>
+        <span class="d" style="background:#ffb133"></span>
+        <span class="d" style="background:#13d8c7"></span>
+        <span class="e-url">app.zappflow.ai/dashboard</span>
+      </div>
+      <div class="e-shotwrap">
+        <div class="e-inner" id="e-inner-01">
+          <img src="assets/screens/dashboard.png" alt="Administrar sem planejamento." />
+          <div class="e-ring" id="e-ring-01"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="e-chip clip" id="e-chip-01" data-start="0" data-duration="6" data-track-index="7">
+      <div class="l1">A IA lê os dados e <span class="hl">aponta a direção</span>.</div>
+      <div class="l2">Insight do período + ação recomendada. Sem achismo.</div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="02-e1", N="01";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+
+      // --- the pain lands first ---
+      tl.fromTo("#e-badge-"+N,{opacity:0,x:-36},{opacity:1,x:0,duration:0.45,ease:"expo.out"},0.08);
+      tl.fromTo("#e-title-"+N,{opacity:0,y:28},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.28);
+      tl.fromTo("#e-sinal-"+N,{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.75);
+
+      // --- the turn: relief washes in ---
+      tl.fromTo("#e-relief-"+N,{opacity:0},{opacity:1,duration:0.9,ease:"power2.out"},1.15);
+      tl.fromTo("#e-turn-"+N,{opacity:0,x:-30},{opacity:1,x:0,duration:0.45,ease:"expo.out"},1.2);
+
+      // --- the proof ---
+      tl.fromTo("#e-card-"+N,{opacity:0,y:46,scale:0.96},{opacity:1,y:0,scale:1,duration:0.6,ease:"power3.out"},1.45);
+      tl.fromTo("#e-inner-"+N,{scale:1},{scale:1.09,duration:3.80,ease:"power1.inOut"},1.7);
+      tl.fromTo("#e-ring-"+N,{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},2.15);
+      tl.fromTo("#e-ring-"+N,{filter:"drop-shadow(0 0 0 rgba(19,216,199,0))"},{filter:"drop-shadow(0 0 10px rgba(19,216,199,0.5))",duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1},2.7);
+      tl.fromTo("#e-chip-"+N,{opacity:0,y:32},{opacity:1,y:0,duration:0.55,ease:"power3.out"},2.6);
+
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>

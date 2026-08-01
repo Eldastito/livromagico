@@ -1,0 +1,20 @@
+ZappFlow OS — O Sistema Operacional Empresarial Inteligente.
+
+Não vendemos um software. Vendemos um novo modelo de gestão: o empresário
+conversa com um diretor que entende o negócio inteiro e diz o que fazer.
+
+O Diretor Executivo IA é a interface. O Orquestrador é o cérebro. Os agentes
+especialistas são a equipe. Os módulos e serviços são a infraestrutura invisível
+que executa o trabalho.
+
+Uma conversa, não um painel. O usuário fala com UM assistente. Por baixo, o
+Orquestrador aciona quantos especialistas forem necessários e devolve uma
+resposta única e acionável.
+
+Resolvemos a distância entre o dado e a decisão — e entre a decisão e a execução.
+
+Princípio de ouro: a IA interpreta; nunca inventa. Os números vêm sempre de
+serviços determinísticos.
+
+Omnichannel: WhatsApp + Kanban com IA. Um núcleo, especialistas por vertical
+(supermercado, clínica, varejo).
