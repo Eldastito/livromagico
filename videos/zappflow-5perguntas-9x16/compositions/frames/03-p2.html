@@ -1,0 +1,109 @@
+<template data-composition-id="03-p2">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .q-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 58% at 50% 30%, #0d1a2b 0%, #081320 60%, #060f19 100%); }
+
+    /* number badge + eyebrow */
+    .q-head { position:absolute; left:90px; right:90px; top:120px; display:flex; align-items:center;
+      will-change:transform,opacity; }
+    .q-num { flex:none; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:76px;
+      line-height:1; color:#ffb133; letter-spacing:-0.02em; }
+    .q-numline { flex:none; width:3px; height:62px; margin:0 26px; background:rgba(19,216,199,0.45); }
+    .q-eyebrow { font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:23px;
+      letter-spacing:0.14em; text-transform:uppercase; color:#13d8c7; line-height:1.4; }
+
+    /* the question */
+    .q-text { position:absolute; left:90px; right:90px; top:250px;
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:66px; line-height:1.1;
+      letter-spacing:-0.03em; color:#f5f8fc; will-change:transform,opacity; }
+    .q-text .hl { color:#13d8c7; }
+    .q-sub { position:absolute; left:90px; right:90px; top:475px;
+      font-family:"Inter"; font-weight:400; font-size:31px; line-height:1.35; color:#9baec1;
+      will-change:transform,opacity; }
+
+    /* browser card */
+    .q-card { position:absolute; left:40px; top:600px; width:1000px;
+      border-radius:20px; overflow:hidden; background:#0e1c2e;
+      border:1px solid rgba(19,216,199,0.28); box-shadow:0 30px 80px rgba(0,0,0,0.5);
+      will-change:transform,opacity; }
+    .q-bar { height:52px; background:#0a1626; display:flex; align-items:center; padding:0 20px;
+      border-bottom:1px solid rgba(155,174,193,0.14); }
+    .q-bar .d { width:13px; height:13px; border-radius:50%; margin-right:10px; }
+    .q-url { margin-left:22px; height:30px; flex:1; max-width:560px; border-radius:100px;
+      background:#132234; display:flex; align-items:center; padding:0 18px; color:#9baec1; font-size:17px; }
+    .q-shotwrap { position:relative; width:1000px; height:497px; overflow:hidden; }
+    .q-inner { position:absolute; inset:0; transform-origin:56% 43%; will-change:transform; }
+    .q-inner img { display:block; width:1000px; height:497px; }
+    .q-ring { position:absolute; left:35%; top:30%; width:40.5%; height:26.5%;
+      border:3px solid #13d8c7; border-radius:10px;
+      box-shadow:0 0 0 3px rgba(19,216,199,.18), 0 0 26px rgba(19,216,199,.5); will-change:transform,opacity; }
+
+    /* insight chip */
+    .q-chip { position:absolute; left:90px; top:1250px; width:900px; box-sizing:border-box;
+      padding:30px 34px; border-radius:20px; background:rgba(37,99,243,0.10);
+      border:1.5px solid rgba(19,216,199,0.32); will-change:transform,opacity; }
+    .q-chip .l1 { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:48px;
+      color:#f5f8fc; letter-spacing:-0.02em; line-height:1.08; }
+    .q-chip .l1 .hl { color:#13d8c7; }
+    .q-chip .l2 { margin-top:12px; font-family:"Inter"; font-weight:500; font-size:29px;
+      line-height:1.3; color:#9baec1; }
+  </style>
+
+  <div id="root" data-composition-id="03-p2" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+    <div class="q-bg clip" id="q-bg-02" data-start="0" data-duration="5.5" data-track-index="0"></div>
+
+    <div class="q-head clip" id="q-head-02" data-start="0" data-duration="5.5" data-track-index="1">
+      <span class="q-num">02</span>
+      <span class="q-numline"></span>
+      <span class="q-eyebrow">CAIXA · PROJEÇÃO DE 13 SEMANAS</span>
+    </div>
+
+    <div class="q-text clip" id="q-text-02" data-start="0" data-duration="5.5" data-track-index="2">Se as vendas caírem hoje, você sobrevive <span class="hl">quanto tempo?</span></div>
+    <div class="q-sub clip" id="q-sub-02" data-start="0" data-duration="5.5" data-track-index="3">fôlego financeiro e capital de giro</div>
+
+    <div class="q-card clip" id="q-card-02" data-start="0" data-duration="5.5" data-track-index="4">
+      <div class="q-bar">
+        <span class="d" style="background:#f56c78"></span>
+        <span class="d" style="background:#ffb133"></span>
+        <span class="d" style="background:#13d8c7"></span>
+        <span class="q-url">app.zappflow.ai/caixa</span>
+      </div>
+      <div class="q-shotwrap">
+        <div class="q-inner" id="q-inner-02">
+          <img src="assets/screens/caixa.png" alt="CAIXA · PROJEÇÃO DE 13 SEMANAS" />
+          <div class="q-ring" id="q-ring-02"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-chip clip" id="q-chip-02" data-start="0" data-duration="5.5" data-track-index="5">
+      <div class="l1"><span class="hl">13 semanas</span> projetadas.</div>
+      <div class="l2">Fôlego de caixa medido — não achismo.</div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="03-p2", N="02";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+
+      tl.fromTo("#q-head-"+N,{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"expo.out"},0.1);
+      tl.fromTo("#q-text-"+N,{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.35);
+      tl.fromTo("#q-sub-"+N,{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.75);
+      tl.fromTo("#q-card-"+N,{opacity:0,y:46,scale:0.96},{opacity:1,y:0,scale:1,duration:0.65,ease:"power3.out"},1.0);
+      tl.fromTo("#q-inner-"+N,{scale:1},{scale:1.10,duration:3.70,ease:"power1.inOut"},1.3);
+      tl.fromTo("#q-ring-"+N,{opacity:0,scale:1.18},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},1.75);
+      tl.fromTo("#q-ring-"+N,{filter:"drop-shadow(0 0 0 rgba(19,216,199,0))"},{filter:"drop-shadow(0 0 10px rgba(19,216,199,0.5))",duration:0.6,ease:"sine.inOut",yoyo:true,repeat:1},2.3);
+      tl.fromTo("#q-chip-"+N,{opacity:0,y:32},{opacity:1,y:0,duration:0.55,ease:"power3.out"},2.2);
+
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>
