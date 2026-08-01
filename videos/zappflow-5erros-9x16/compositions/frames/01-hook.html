@@ -1,0 +1,69 @@
+<template data-composition-id="01-hook">
+  <style>
+    @font-face { font-family:"Space Grotesk"; src:url(assets/fonts/SpaceGrotesk-latin.woff2) format("woff2"); font-weight:300 700; font-display:block; }
+    @font-face { font-family:"Inter"; src:url(assets/fonts/Inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:block; }
+    #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+      color:#f5f8fc; font-family:"Inter",system-ui,sans-serif; container-type:size; }
+    .hk-bg { position:absolute; inset:0;
+      background: radial-gradient(120% 64% at 50% 42%, #1a1420 0%, #0d1520 44%, #060f19 100%); }
+
+    .hk-l1 { position:absolute; left:90px; right:90px; top:540px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:82px; line-height:1.06;
+      letter-spacing:-0.03em; color:#f5f8fc; will-change:transform,opacity; }
+    .hk-l1 .warn { color:#f56c78; }
+
+    .hk-l2 { position:absolute; left:90px; right:90px; top:760px; text-align:center;
+      font-family:"Inter"; font-weight:400; font-size:38px; line-height:1.35; color:#9baec1;
+      will-change:transform,opacity; }
+
+    .hk-nums { position:absolute; left:0; right:0; top:940px; display:flex; justify-content:center; }
+    .hk-n { width:96px; height:96px; margin:0 12px; border-radius:50%;
+      border:2px solid rgba(245,108,120,0.40); background:rgba(245,108,120,0.10);
+      display:flex; align-items:center; justify-content:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:42px; color:#f56c78;
+      will-change:transform,opacity; }
+
+    .hk-l3 { position:absolute; left:90px; right:90px; top:1120px; text-align:center;
+      font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:44px; line-height:1.2;
+      letter-spacing:-0.02em; color:#13d8c7; will-change:transform,opacity; }
+    .hk-l4 { position:absolute; left:90px; right:90px; top:1230px; text-align:center;
+      font-family:"Inter"; font-weight:400; font-size:32px; color:#9baec1;
+      will-change:transform,opacity; }
+  </style>
+  <div id="root" data-composition-id="01-hook" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+    <div class="hk-bg clip" id="hk-bg" data-start="0" data-duration="5.5" data-track-index="0"></div>
+
+    <div class="hk-l1 clip" id="hk-l1" data-start="0" data-duration="5.5" data-track-index="1">
+      <span class="warn">5 erros</span> derrubam<br/>a maioria das empresas.
+    </div>
+
+    <div class="hk-l2 clip" id="hk-l2" data-start="0" data-duration="5.5" data-track-index="2">
+      E os sinais aparecem meses antes do caixa acabar.
+    </div>
+
+    <div class="hk-nums clip" id="hk-nums" data-start="0" data-duration="5.5" data-track-index="3">
+      <div class="hk-n" id="hk-n1">1</div>
+      <div class="hk-n" id="hk-n2">2</div>
+      <div class="hk-n" id="hk-n3">3</div>
+      <div class="hk-n" id="hk-n4">4</div>
+      <div class="hk-n" id="hk-n5">5</div>
+    </div>
+
+    <div class="hk-l3 clip" id="hk-l3" data-start="0" data-duration="5.5" data-track-index="4">Cada um tem solução.</div>
+    <div class="hk-l4 clip" id="hk-l4" data-start="0" data-duration="5.5" data-track-index="5">Veja onde ela aparece na tela.</div>
+  </div>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function(){
+      var CID="01-hook";
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused:true });
+      tl.fromTo("#hk-l1",{opacity:0,scale:1.22,filter:"blur(15px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"power4.out"},0.15);
+      tl.fromTo("#hk-l2",{opacity:0,y:26},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.95);
+      tl.fromTo(["#hk-n1","#hk-n2","#hk-n3","#hk-n4","#hk-n5"],{opacity:0,y:32,scale:0.7},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(2)",stagger:0.09},1.7);
+      tl.fromTo("#hk-l3",{opacity:0,y:24},{opacity:1,y:0,duration:0.55,ease:"power3.out"},2.75);
+      tl.fromTo("#hk-l4",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power2.out"},3.15);
+      window.__timelines[CID]=tl;
+    })();
+  </script>
+</template>
